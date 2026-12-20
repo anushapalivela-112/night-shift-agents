@@ -1,0 +1,108 @@
+{
+  "runId": "shift-2026-12-20T19-10-39.943Z",
+  "mode": "demo",
+  "status": "completed",
+  "startedAt": "2026-12-20T19:10:39.943Z",
+  "updatedAt": "2026-12-20T19:10:40.281Z",
+  "resumedCount": 0,
+  "totalSteps": 5,
+  "plannedSteps": [
+    "step-1-triage",
+    "step-2-reproduce",
+    "step-3-patch",
+    "step-4-verify",
+    "step-5-report"
+  ],
+  "completedSteps": [
+    "step-1-triage",
+    "step-2-reproduce",
+    "step-3-patch",
+    "step-4-verify",
+    "step-5-report"
+  ],
+  "results": {
+    "step-1-triage": {
+      "agent": "triage",
+      "source": "local-static-fallback",
+      "qualityGate": "OK",
+      "issueCount": 0,
+      "issues": [],
+      "summary": "Found 0 open item(s) via local-static-fallback (gate: OK).",
+      "completedAt": "2026-12-20T19:10:39.956Z"
+    },
+    "step-2-reproduce": {
+      "agent": "reproducer",
+      "passed": true,
+      "durationMs": 310,
+      "flakyDetected": false,
+      "summary": "Test suite passed cleanly (310ms).",
+      "completedAt": "2026-12-20T19:10:40.270Z"
+    },
+    "step-3-patch": {
+      "agent": "patcher",
+      "invoked": false,
+      "status": "noop",
+      "summary": "No code changes needed; repository is already clean.",
+      "completedAt": "2026-12-20T19:10:40.273Z"
+    },
+    "step-4-verify": {
+      "agent": "verifier",
+      "verified": true,
+      "qualityGate": "OK",
+      "testsPassed": true,
+      "summary": "Verified: tests passing and quality gate OK.",
+      "completedAt": "2026-12-20T19:10:40.275Z"
+    },
+    "step-5-report": {
+      "agent": "reporter",
+      "mdPath": "/working_dir/c_88fafcff33e6d24e/artifacts/file_generation/ttl=63d/intermediate/nightshift-crew/reports/morning-report.md",
+      "htmlPath": "/working_dir/c_88fafcff33e6d24e/artifacts/file_generation/ttl=63d/intermediate/nightshift-crew/reports/morning-report.html",
+      "summary": "Generated Morning Report (morning-report.md & morning-report.html).",
+      "completedAt": "2026-12-20T19:10:40.278Z"
+    }
+  },
+  "findings": [],
+  "events": [
+    {
+      "at": "2026-12-20T19:10:39.943Z",
+      "type": "run_started",
+      "detail": "Initialized run in demo mode with 5 planned steps."
+    },
+    {
+      "at": "2026-12-20T19:10:39.956Z",
+      "type": "step_completed",
+      "stepId": "step-1-triage",
+      "detail": "Found 0 open item(s) via local-static-fallback (gate: OK)."
+    },
+    {
+      "at": "2026-12-20T19:10:40.270Z",
+      "type": "step_completed",
+      "stepId": "step-2-reproduce",
+      "detail": "Test suite passed cleanly (310ms)."
+    },
+    {
+      "at": "2026-12-20T19:10:40.273Z",
+      "type": "step_completed",
+      "stepId": "step-3-patch",
+      "detail": "No code changes needed; repository is already clean."
+    },
+    {
+      "at": "2026-12-20T19:10:40.275Z",
+      "type": "step_completed",
+      "stepId": "step-4-verify",
+      "detail": "Verified: tests passing and quality gate OK."
+    },
+    {
+      "at": "2026-12-20T19:10:40.278Z",
+      "type": "step_completed",
+      "stepId": "step-5-report",
+      "detail": "Generated Morning Report (morning-report.md & morning-report.html)."
+    },
+    {
+      "at": "2026-12-20T19:10:40.281Z",
+      "type": "run_finished",
+      "detail": "Run ended with status=completed."
+    }
+  ],
+  "finishedAt": "2026-12-20T19:10:40.281Z"
+}
