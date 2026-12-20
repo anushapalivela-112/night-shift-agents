@@ -1,0 +1,19 @@
+{
+  "name": "nightshift-crew",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Overnight AI developer crew built with Tirion (Sonar) and orchestrated on Omega (Future AGI) with crash-safe checkpointing and SonarQube Cloud quality gating.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/runner.mjs --hours 6 --interval-min 15",
+    "resume": "node src/runner.mjs --resume --hours 6 --interval-min 15",
+    "demo": "node src/runner.mjs --demo --fresh",
+    "demo:resume": "node src/runner.mjs --demo --resume",
+    "report": "node src/runner.mjs --report-only",
+    "test": "node --test tests/checkpoint.test.mjs",
+    "test:pull-the-plug": "node tests/pull-the-plug.test.mjs"
+  }
+}
