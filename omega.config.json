@@ -1,0 +1,36 @@
+{
+  "name": "nightshift-crew",
+  "version": "1.0.0",
+  "framework": "@future-agi/omega",
+  "description": "Long-running overnight developer chore crew with crash-safe checkpointing and SonarQube verification.",
+  "runtime": {
+    "entrypoint": "src/runner.mjs",
+    "logFile": "runs/night-shift.log",
+    "checkpointFile": "state/checkpoint.json",
+    "resumeFlag": "--resume",
+    "defaultHours": 6,
+    "defaultIntervalMinutes": 15
+  },
+  "agents": [
+    {
+      "id": "triage",
+      "role": "Fetches SonarQube Cloud issues and quality gate status (or local static scan fallback) and prioritizes safe overnight items."
+    },
+    {
+      "id": "reproducer",
+      "role": "Runs the test suite and flags failing or flaky tests with reproducible logs."
+    },
+    {
+      "id": "patcher",
+      "role": "Routes targeted fix prompts through Tirion CLI in headless fail-on-ask JSON mode."
+    },
+    {
+      "id": "verifier",
+      "role": "Re-runs tests and SonarQube checks after every patch candidate; rejects regressions."
+    },
+    {
+      "id": "reporter",
+      "role": "Writes an honest, scannable Morning Report (Markdown + HTML) summarizing completed work, skips, and recovery events."
+    }
+  ]
+}
